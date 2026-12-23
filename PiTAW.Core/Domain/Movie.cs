@@ -17,6 +17,6 @@ public class Movie : MediaItem
 
     public override int GetWatchTimeMinutes()
     {
-        throw new NotImplementedException();
+        return DurationMinutes;
     }
 }
