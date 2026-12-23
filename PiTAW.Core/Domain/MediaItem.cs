@@ -3,6 +3,9 @@ namespace PiTAW.Core.Domain;
 // Base class for everything the user can track: a movie or a series
 public abstract class MediaItem
 {
+    public const int MinRating = 1;
+    public const int MaxRating = 10;
+
     protected MediaItem(string title, Genre genre)
     {
         if (string.IsNullOrWhiteSpace(title))
@@ -33,6 +36,17 @@ public abstract class MediaItem
 
     public void Rate(int rating, string? review = null)
     {
-        throw new NotImplementedException();
+        if (!IsWatched)
+        {
+            throw new InvalidOperationException("Only watched items can be rated.");
+        }
+
+        if (rating < MinRating || rating > MaxRating)
+        {
+            throw new ArgumentOutOfRangeException(nameof(rating), $"Rating must be between {MinRating} and {MaxRating}.");
+        }
+
+        Rating = rating;
+        Review = string.IsNullOrWhiteSpace(review) ? null : review.Trim();
     }
 }
