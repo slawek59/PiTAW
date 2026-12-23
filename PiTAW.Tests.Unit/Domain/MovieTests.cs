@@ -52,4 +52,21 @@ public class MovieTests
         Assert.Equal(WatchStatus.Watched, movie.Status);
         Assert.Equal(date, movie.WatchedOn);
     }
+
+    // A rating only makes sense for a watched item, so going back clears it
+    [Fact]
+    public void MarkAsToWatch_WatchedAndRated_ClearsDateRatingAndReview()
+    {
+        var movie = new Movie("Inception", Genre.SciFi, 148);
+        movie.MarkAsWatched(new DateTime(2026, 12, 20));
+        movie.Rate(9, "Great ending");
+
+        movie.MarkAsToWatch();
+
+        Assert.False(movie.IsWatched);
+        Assert.Equal(WatchStatus.ToWatch, movie.Status);
+        Assert.Null(movie.WatchedOn);
+        Assert.Null(movie.Rating);
+        Assert.Null(movie.Review);
+    }
 }

@@ -34,6 +34,11 @@ public abstract class MediaItem
         WatchedOn = watchedOn;
     }
 
+    public void MarkAsToWatch()
+    {
+        throw new NotImplementedException();
+    }
+
     public void Rate(int rating, string? review = null)
     {
         if (!IsWatched)
