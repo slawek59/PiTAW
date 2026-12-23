@@ -28,6 +28,9 @@ public abstract class MediaItem
 
     public bool IsWatched => Status == WatchStatus.Watched;
 
+    // Each type knows how to compute its own watch time (polymorphism)
+    public abstract int GetWatchTimeMinutes();
+
     public void MarkAsWatched(DateTime watchedOn)
     {
         Status = WatchStatus.Watched;
