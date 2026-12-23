@@ -36,7 +36,10 @@ public abstract class MediaItem
 
     public void MarkAsToWatch()
     {
-        throw new NotImplementedException();
+        Status = WatchStatus.ToWatch;
+        WatchedOn = null;
+        Rating = null;
+        Review = null;
     }
 
     public void Rate(int rating, string? review = null)
