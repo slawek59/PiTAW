@@ -20,6 +20,8 @@ public abstract class MediaItem
     public Genre Genre { get; private set; }
     public WatchStatus Status { get; private set; }
     public DateTime? WatchedOn { get; private set; }
+    public int? Rating { get; private set; }
+    public string? Review { get; private set; }
 
     public bool IsWatched => Status == WatchStatus.Watched;
 
@@ -27,5 +29,10 @@ public abstract class MediaItem
     {
         Status = WatchStatus.Watched;
         WatchedOn = watchedOn;
+    }
+
+    public void Rate(int rating, string? review = null)
+    {
+        throw new NotImplementedException();
     }
 }
