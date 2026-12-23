@@ -1,0 +1,15 @@
+namespace PiTAW.Core.Domain;
+
+// Base class for everything the user can track: a movie or a series
+public abstract class MediaItem
+{
+    protected MediaItem(string title, Genre genre)
+    {
+        throw new NotImplementedException();
+    }
+
+    public int Id { get; private set; }
+    public string Title { get; private set; }
+    public Genre Genre { get; private set; }
+    public WatchStatus Status { get; private set; }
+}
