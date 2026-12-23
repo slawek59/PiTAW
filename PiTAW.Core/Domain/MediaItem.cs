@@ -5,7 +5,14 @@ public abstract class MediaItem
 {
     protected MediaItem(string title, Genre genre)
     {
-        throw new NotImplementedException();
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            throw new ArgumentException("Title is required.", nameof(title));
+        }
+
+        Title = title.Trim();
+        Genre = genre;
+        Status = WatchStatus.ToWatch;
     }
 
     public int Id { get; private set; }
