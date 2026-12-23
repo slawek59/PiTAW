@@ -5,6 +5,12 @@ VisualStudioVersion = 17.14.37628.2 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PiTAW", "PiTAW\PiTAW.csproj", "{C1E5C532-45EC-4813-9268-2F4EBA834BBB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PiTAW.Core", "PiTAW.Core\PiTAW.Core.csproj", "{52F6021C-7964-4B88-8E58-FF13CDBAAC08}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PiTAW.Tests.Unit", "PiTAW.Tests.Unit\PiTAW.Tests.Unit.csproj", "{8D1412AA-1D3E-48C5-AC57-84E09A49A961}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PiTAW.Tests.Integration", "PiTAW.Tests.Integration\PiTAW.Tests.Integration.csproj", "{7C82FDE0-D0FB-4A52-AD63-C4D01A457B82}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +21,18 @@ Global
 		{C1E5C532-45EC-4813-9268-2F4EBA834BBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C1E5C532-45EC-4813-9268-2F4EBA834BBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C1E5C532-45EC-4813-9268-2F4EBA834BBB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52F6021C-7964-4B88-8E58-FF13CDBAAC08}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52F6021C-7964-4B88-8E58-FF13CDBAAC08}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52F6021C-7964-4B88-8E58-FF13CDBAAC08}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52F6021C-7964-4B88-8E58-FF13CDBAAC08}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D1412AA-1D3E-48C5-AC57-84E09A49A961}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D1412AA-1D3E-48C5-AC57-84E09A49A961}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D1412AA-1D3E-48C5-AC57-84E09A49A961}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D1412AA-1D3E-48C5-AC57-84E09A49A961}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C82FDE0-D0FB-4A52-AD63-C4D01A457B82}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C82FDE0-D0FB-4A52-AD63-C4D01A457B82}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C82FDE0-D0FB-4A52-AD63-C4D01A457B82}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C82FDE0-D0FB-4A52-AD63-C4D01A457B82}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

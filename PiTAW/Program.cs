@@ -25,3 +25,6 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
+
+// Lets integration tests start the app with WebApplicationFactory<Program>
+public partial class Program { }
