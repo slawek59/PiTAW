@@ -21,10 +21,11 @@ public abstract class MediaItem
     public WatchStatus Status { get; private set; }
     public DateTime? WatchedOn { get; private set; }
 
-    public bool IsWatched => throw new NotImplementedException();
+    public bool IsWatched => Status == WatchStatus.Watched;
 
     public void MarkAsWatched(DateTime watchedOn)
     {
-        throw new NotImplementedException();
+        Status = WatchStatus.Watched;
+        WatchedOn = watchedOn;
     }
 }
