@@ -19,4 +19,12 @@ public abstract class MediaItem
     public string Title { get; private set; }
     public Genre Genre { get; private set; }
     public WatchStatus Status { get; private set; }
+    public DateTime? WatchedOn { get; private set; }
+
+    public bool IsWatched => throw new NotImplementedException();
+
+    public void MarkAsWatched(DateTime watchedOn)
+    {
+        throw new NotImplementedException();
+    }
 }

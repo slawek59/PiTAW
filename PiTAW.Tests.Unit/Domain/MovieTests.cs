@@ -30,4 +30,26 @@ public class MovieTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => new Movie("Inception", Genre.SciFi, duration));
     }
+
+    [Fact]
+    public void IsWatched_NewMovie_IsFalse()
+    {
+        var movie = new Movie("Inception", Genre.SciFi, 148);
+
+        Assert.False(movie.IsWatched);
+        Assert.Null(movie.WatchedOn);
+    }
+
+    [Fact]
+    public void MarkAsWatched_ChangesStatusAndSavesDate()
+    {
+        var movie = new Movie("Inception", Genre.SciFi, 148);
+        var date = new DateTime(2026, 12, 20);
+
+        movie.MarkAsWatched(date);
+
+        Assert.True(movie.IsWatched);
+        Assert.Equal(WatchStatus.Watched, movie.Status);
+        Assert.Equal(date, movie.WatchedOn);
+    }
 }
