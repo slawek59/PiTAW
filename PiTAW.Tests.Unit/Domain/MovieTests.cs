@@ -69,4 +69,49 @@ public class MovieTests
         Assert.Null(movie.Rating);
         Assert.Null(movie.Review);
     }
+
+    [Fact]
+    public void Update_ValidData_ChangesDetails()
+    {
+        var movie = new Movie("Inception", Genre.SciFi, 148);
+
+        movie.Update("  Heat  ", Genre.Thriller, 170);
+
+        Assert.Equal("Heat", movie.Title);
+        Assert.Equal(Genre.Thriller, movie.Genre);
+        Assert.Equal(170, movie.DurationMinutes);
+    }
+
+    [Fact]
+    public void Update_WatchedAndRated_KeepsStatusRatingAndReview()
+    {
+        var movie = new Movie("Inception", Genre.SciFi, 148);
+        var date = new DateTime(2026, 12, 20);
+        movie.MarkAsWatched(date);
+        movie.Rate(9, "Great ending");
+
+        movie.Update("Heat", Genre.Thriller, 170);
+
+        Assert.True(movie.IsWatched);
+        Assert.Equal(date, movie.WatchedOn);
+        Assert.Equal(9, movie.Rating);
+        Assert.Equal("Great ending", movie.Review);
+    }
+
+    // A failed update must not leave the movie half changed
+    [Theory]
+    [InlineData("", 170)]
+    [InlineData("   ", 170)]
+    [InlineData("Heat", 0)]
+    [InlineData("Heat", -1)]
+    public void Update_InvalidData_ThrowsAndChangesNothing(string title, int duration)
+    {
+        var movie = new Movie("Inception", Genre.SciFi, 148);
+
+        Assert.ThrowsAny<ArgumentException>(() => movie.Update(title, Genre.Thriller, duration));
+
+        Assert.Equal("Inception", movie.Title);
+        Assert.Equal(Genre.SciFi, movie.Genre);
+        Assert.Equal(148, movie.DurationMinutes);
+    }
 }

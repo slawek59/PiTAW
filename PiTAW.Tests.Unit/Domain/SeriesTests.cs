@@ -53,4 +53,34 @@ public class SeriesTests
 
         Assert.Equal(1578, total);
     }
+
+    [Fact]
+    public void Update_ValidData_ChangesDetails()
+    {
+        var series = new Series("Dark", Genre.SciFi, 26, 55);
+
+        series.Update("Chernobyl", Genre.Drama, 5, 65);
+
+        Assert.Equal("Chernobyl", series.Title);
+        Assert.Equal(Genre.Drama, series.Genre);
+        Assert.Equal(5, series.EpisodeCount);
+        Assert.Equal(65, series.EpisodeMinutes);
+    }
+
+    // A failed update must not leave the series half changed
+    [Theory]
+    [InlineData("", 5, 65)]
+    [InlineData("Chernobyl", 0, 65)]
+    [InlineData("Chernobyl", 5, 0)]
+    public void Update_InvalidData_ThrowsAndChangesNothing(string title, int episodeCount, int episodeMinutes)
+    {
+        var series = new Series("Dark", Genre.SciFi, 26, 55);
+
+        Assert.ThrowsAny<ArgumentException>(() => series.Update(title, Genre.Drama, episodeCount, episodeMinutes));
+
+        Assert.Equal("Dark", series.Title);
+        Assert.Equal(Genre.SciFi, series.Genre);
+        Assert.Equal(26, series.EpisodeCount);
+        Assert.Equal(55, series.EpisodeMinutes);
+    }
 }
