@@ -1,14 +1,13 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace PiTAW.Tests.Integration;
 
 // Smoke test: the whole app starts and serves the home page
-public class HomePageTests : IClassFixture<WebApplicationFactory<Program>>
+public class HomePageTests : IClassFixture<TestAppFactory>
 {
     private readonly HttpClient _client;
 
-    public HomePageTests(WebApplicationFactory<Program> factory)
+    public HomePageTests(TestAppFactory factory)
     {
         _client = factory.CreateClient();
     }
