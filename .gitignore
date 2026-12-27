@@ -337,3 +337,8 @@ ASALocalRun/
 
 # Local History for Visual Studio
 .localhistory/
+
+# Local SQLite database
+*.db
+*.db-shm
+*.db-wal
