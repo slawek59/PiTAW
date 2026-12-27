@@ -19,5 +19,10 @@ RUN dotnet publish "PiTAW/PiTAW.csproj" -c Release -o /app/publish /p:UseAppHost
 # Final stage: runtime image with only the published app
 FROM base AS final
 COPY --from=build /app/publish .
+
+# The app does not run as root, so it needs its own writable folder for the database
+RUN mkdir /data && chown $APP_UID /data
+ENV ConnectionStrings__Default="Data Source=/data/pitaw.db"
+
 USER $APP_UID
 ENTRYPOINT ["dotnet", "PiTAW.dll"]
