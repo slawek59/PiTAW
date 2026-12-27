@@ -8,12 +8,7 @@ public abstract class MediaItem
 
     protected MediaItem(string title, Genre genre)
     {
-        if (string.IsNullOrWhiteSpace(title))
-        {
-            throw new ArgumentException("Title is required.", nameof(title));
-        }
-
-        Title = title.Trim();
+        Title = CleanTitle(title);
         Genre = genre;
         Status = WatchStatus.ToWatch;
     }
@@ -59,5 +54,21 @@ public abstract class MediaItem
 
         Rating = rating;
         Review = string.IsNullOrWhiteSpace(review) ? null : review.Trim();
+    }
+
+    protected void UpdateDetails(string title, Genre genre)
+    {
+        Title = CleanTitle(title);
+        Genre = genre;
+    }
+
+    private static string CleanTitle(string title)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            throw new ArgumentException("Title is required.", nameof(title));
+        }
+
+        return title.Trim();
     }
 }
