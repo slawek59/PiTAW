@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.DependencyInjection;
+using PiTAW.Core.Domain;
+using PiTAW.Core.Repositories;
 
 namespace PiTAW.Tests.Integration;
 
@@ -15,6 +18,14 @@ public class TestAppFactory : WebApplicationFactory<Program>
         // The in-memory database exists as long as one connection is open
         _connection = new SqliteConnection(_connectionString);
         _connection.Open();
+    }
+
+    // Puts an item straight into the database
+    public async Task SaveAsync(MediaItem item)
+    {
+        using var scope = Services.CreateScope();
+        var repository = scope.ServiceProvider.GetRequiredService<IMediaRepository>();
+        await repository.AddAsync(item);
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)

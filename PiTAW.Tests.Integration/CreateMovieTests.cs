@@ -1,5 +1,4 @@
 using System.Net;
-using System.Text.RegularExpressions;
 
 namespace PiTAW.Tests.Integration;
 
@@ -25,7 +24,7 @@ public class CreateMovieTests : IDisposable
     public async Task Post_ValidForm_ShowsMovieOnList()
     {
         // The client follows the redirect, so the response is the list page
-        var response = await SendFormAsync("Heat", "Thriller", "170");
+        var response = await _client.SendFormAsync(FormUrl, CreateFields("Heat", "Thriller", "170"));
 
         var html = await response.Content.ReadAsStringAsync();
         Assert.Equal("/", response.RequestMessage?.RequestUri?.AbsolutePath);
@@ -43,7 +42,7 @@ public class CreateMovieTests : IDisposable
     [InlineData("Heat", "999", "170", "is invalid")]
     public async Task Post_InvalidForm_ShowsErrorAndSavesNothing(string title, string genre, string duration, string error)
     {
-        var response = await SendFormAsync(title, genre, duration);
+        var response = await _client.SendFormAsync(FormUrl, CreateFields(title, genre, duration));
 
         Assert.Contains(error, await response.Content.ReadAsStringAsync());
         Assert.Contains("Your list is empty", await _client.GetStringAsync("/"));
@@ -53,27 +52,18 @@ public class CreateMovieTests : IDisposable
     [Fact]
     public async Task Post_WithoutToken_ReturnsBadRequest()
     {
-        var response = await _client.PostAsync(FormUrl, CreateForm("Heat", "Thriller", "170"));
+        var response = await _client.PostAsync(FormUrl, new FormUrlEncodedContent(CreateFields("Heat", "Thriller", "170")));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
-    private async Task<HttpResponseMessage> SendFormAsync(string title, string genre, string duration)
+    private static Dictionary<string, string> CreateFields(string title, string genre, string duration)
     {
-        var html = await _client.GetStringAsync(FormUrl);
-        var token = Regex.Match(html, "name=\"__RequestVerificationToken\".*?value=\"(.+?)\"").Groups[1].Value;
-
-        return await _client.PostAsync(FormUrl, CreateForm(title, genre, duration, token));
-    }
-
-    private static FormUrlEncodedContent CreateForm(string title, string genre, string duration, string token = "")
-    {
-        return new FormUrlEncodedContent(new Dictionary<string, string>
+        return new Dictionary<string, string>
         {
             ["Title"] = title,
             ["Genre"] = genre,
-            ["DurationMinutes"] = duration,
-            ["__RequestVerificationToken"] = token
-        });
+            ["DurationMinutes"] = duration
+        };
     }
 }

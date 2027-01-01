@@ -1,6 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
 using PiTAW.Core.Domain;
-using PiTAW.Core.Repositories;
 
 namespace PiTAW.Tests.Integration;
 
@@ -30,7 +28,7 @@ public class MediaListTests : IDisposable
         var movie = new Movie("Inception", Genre.SciFi, 148);
         movie.MarkAsWatched(new DateTime(2026, 12, 20));
         movie.Rate(9);
-        await SaveAsync(movie);
+        await _factory.SaveAsync(movie);
 
         var html = await GetHomePageAsync();
 
@@ -45,7 +43,7 @@ public class MediaListTests : IDisposable
     [Fact]
     public async Task Get_UnwatchedSeries_ShowsTotalTimeAndNoRating()
     {
-        await SaveAsync(new Series("Dark", Genre.SciFi, 26, 55));
+        await _factory.SaveAsync(new Series("Dark", Genre.SciFi, 26, 55));
 
         var html = await GetHomePageAsync();
 
@@ -59,12 +57,5 @@ public class MediaListTests : IDisposable
     private Task<string> GetHomePageAsync()
     {
         return _factory.CreateClient().GetStringAsync("/");
-    }
-
-    private async Task SaveAsync(MediaItem item)
-    {
-        using var scope = _factory.Services.CreateScope();
-        var repository = scope.ServiceProvider.GetRequiredService<IMediaRepository>();
-        await repository.AddAsync(item);
     }
 }
