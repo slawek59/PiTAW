@@ -1,0 +1,22 @@
+@model MovieFormModel
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Genre" class="form-label"></label>
+    <select asp-for="Genre" asp-items="Html.GetEnumSelectList<Genre>()" class="form-select"></select>
+    <span asp-validation-for="Genre" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="DurationMinutes" class="form-label"></label>
+    <input asp-for="DurationMinutes" class="form-control" />
+    <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+</div>
+
+<button type="submit" class="btn btn-primary">Save</button>
+<a asp-controller="Media" asp-action="Index" class="btn btn-secondary">Cancel</a>

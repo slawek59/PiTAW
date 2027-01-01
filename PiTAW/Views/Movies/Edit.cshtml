@@ -1,0 +1,10 @@
+@model MovieFormModel
+@{
+    ViewData["Title"] = "Edit movie";
+}
+
+<h1>Edit movie</h1>
+
+<form asp-action="Edit" method="post">
+    <partial name="_MovieFields" />
+</form>

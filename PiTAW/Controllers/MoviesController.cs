@@ -36,4 +36,43 @@ public class MoviesController : Controller
 
         return RedirectToAction("Index", "Media");
     }
+
+    // Shows the form filled with the movie data
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        if (await _repository.GetByIdAsync(id) is not Movie movie)
+        {
+            return NotFound();
+        }
+
+        var form = new MovieFormModel
+        {
+            Title = movie.Title,
+            Genre = movie.Genre,
+            DurationMinutes = movie.DurationMinutes
+        };
+
+        return View(form);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, MovieFormModel form)
+    {
+        if (await _repository.GetByIdAsync(id) is not Movie movie)
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(form);
+        }
+
+        movie.Update(form.Title, form.Genre, form.DurationMinutes!.Value);
+        await _repository.UpdateAsync(movie);
+
+        return RedirectToAction("Index", "Media");
+    }
 }

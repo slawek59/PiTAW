@@ -22,6 +22,7 @@ else
                 <th>Time</th>
                 <th>Status</th>
                 <th>Rating</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -34,6 +35,12 @@ else
                     <td>@item.GetWatchTimeMinutes() min</td>
                     <td>@(item.IsWatched ? "Watched" : "To watch")</td>
                     <td>@(item.Rating.HasValue ? $"{item.Rating}/{MediaItem.MaxRating}" : "-")</td>
+                    <td>
+                        @if (item is Movie)
+                        {
+                            <a asp-controller="Movies" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        }
+                    </td>
                 </tr>
             }
         </tbody>
