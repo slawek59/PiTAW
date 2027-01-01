@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PiTAW.Core\PiTAW.Core.csproj" />
+    <ProjectReference Include="..\PiTAW\PiTAW.csproj" />
   </ItemGroup>
 
 </Project>
